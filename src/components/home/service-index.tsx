@@ -25,9 +25,9 @@ export function ServiceIndex() {
     <section data-tone="mist" className="relative pb-[var(--space-section)]">
       {/* Colour behind the glass panel */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-x-clip">
-        <div className="absolute left-[8%] top-[18%] h-[340px] w-[340px] rounded-full bg-gold/45 blur-[90px]" />
-        <div className="absolute right-[10%] top-[30%] h-[380px] w-[380px] rounded-full bg-harbour/35 blur-[100px]" />
-        <div className="absolute left-[42%] bottom-[0%] h-[260px] w-[260px] rounded-full bg-gilt/50 blur-[80px]" />
+        <div className="absolute left-[8%] top-[18%] h-[340px] w-[340px] glow glow-gold [--glow-a:45%]" />
+        <div className="absolute right-[10%] top-[30%] h-[380px] w-[380px] glow glow-harbour [--glow-a:35%]" />
+        <div className="absolute left-[42%] bottom-[0%] h-[260px] w-[260px] glow glow-gilt [--glow-a:50%]" />
       </div>
       <Container className="relative">
         <div className="lg rounded-[32px] px-6 py-12 sm:px-12 sm:py-16">

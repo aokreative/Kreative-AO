@@ -145,7 +145,7 @@ export function DukaStory() {
           {/* Desktop: phone in the centre, features on the right */}
           <div className="hidden lg:block">
             <div className="sticky top-[calc(50vh-300px)]">
-              <div aria-hidden className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/30 blur-[90px]" />
+              <div aria-hidden className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 glow glow-gold [--glow-a:30%]" />
               <ScrollPhone progress={smooth} active={active} className="h-[600px] w-[292px]" />
             </div>
           </div>
@@ -176,7 +176,7 @@ export function DukaStory() {
           <div ref={trackRef} className="relative mt-12 h-[380svh] lg:hidden">
             <div className="sticky top-[76px] flex h-[calc(100svh-88px)] flex-col items-center justify-center gap-4">
               <div className="relative">
-                <div aria-hidden className="absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/25 blur-[70px]" />
+                <div aria-hidden className="absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 glow glow-gold [--glow-a:25%]" />
                 <ScaledPhone className="aspect-[292/600] h-[clamp(380px,calc(100svh-330px),500px)]">
                   <ScrollPhone progress={smooth} active={active} className="h-[600px] w-[292px]" />
                 </ScaledPhone>
@@ -334,7 +334,7 @@ function ScrollPhone({
           </div>
 
           {/* Glass title bar with the status bar inside it */}
-          <div className="absolute inset-x-0 top-0 z-10 border-b border-black/[0.06] bg-[#F7F8FA]/78 backdrop-blur-xl backdrop-saturate-[1.8]" style={{ height: NAV_H }}>
+          <div className="absolute inset-x-0 top-0 z-10 border-b border-black/[0.06] bg-[#F7F8FA]/78 backdrop-blur-md backdrop-saturate-[1.8]" style={{ height: NAV_H }}>
             <div className="flex h-[46px] items-center justify-between pl-[26px] pr-[20px] pt-[6px] text-ink">
               <span className="tnum text-[13px] font-semibold tracking-[-0.01em]">9:41</span>
               <StatusIcons />
@@ -357,7 +357,7 @@ function ScrollPhone({
           </div>
 
           {/* Glass tab bar */}
-          <div className="absolute inset-x-0 bottom-0 z-10 border-t border-black/[0.06] bg-[#F7F8FA]/78 backdrop-blur-xl backdrop-saturate-[1.8]" style={{ height: TAB_H }}>
+          <div className="absolute inset-x-0 bottom-0 z-10 border-t border-black/[0.06] bg-[#F7F8FA]/78 backdrop-blur-md backdrop-saturate-[1.8]" style={{ height: TAB_H }}>
             <div className="flex items-start justify-around px-3 pt-2">
               {STEPS.map((s, i) => (
                 <span key={s.tab} className={`flex w-12 flex-col items-center gap-0.5 text-[10px] font-semibold transition-colors duration-300 ${i === active ? "text-duka" : "text-[#8A93A3]"}`}>
