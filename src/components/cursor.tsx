@@ -46,12 +46,19 @@ export function Cursor() {
       my = e.clientY;
       dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
       reveal();
+      if (!raf) raf = requestAnimationFrame(loop);
     };
 
+    // The ring eases after the pointer, then the loop sleeps once it has
+    // caught up, so a still mouse costs nothing. pointermove wakes it.
     const loop = () => {
       rx += (mx - rx) * 0.18;
       ry += (my - ry) * 0.18;
       ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+      if (Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(loop);
     };
 
@@ -77,7 +84,6 @@ export function Cursor() {
     document.addEventListener("pointerover", onOver, { passive: true });
     document.addEventListener("pointerenter", onEnter);
     document.addEventListener("pointerleave", onLeave);
-    loop();
 
     return () => {
       cancelAnimationFrame(raf);

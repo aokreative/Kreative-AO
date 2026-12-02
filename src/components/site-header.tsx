@@ -116,7 +116,7 @@ export function SiteHeader() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-0 z-[110] overflow-y-auto overscroll-contain bg-white/60 backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+        className="fixed inset-0 z-[110] overflow-y-auto overscroll-contain bg-white/60 backdrop-blur-lg backdrop-saturate-150 md:hidden"
       >
         <div className="flex min-h-full flex-col justify-between px-6 pb-10 pt-24">
           <nav aria-label="Mobile">
