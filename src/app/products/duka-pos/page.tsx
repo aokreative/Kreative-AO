@@ -11,12 +11,40 @@ import {
   Section,
 } from "@/components/ui/primitives";
 import { PageHero } from "@/components/page-hero";
+import { HowItWorks, type HowStep } from "@/components/how-it-works";
 
 export const metadata: Metadata = pageMeta(
   "/products/duka-pos",
   "POS System for Shops in Kenya — Duka POS",
   "Duka POS is a point of sale system for Kenyan shops: works offline, takes M-PESA and chases debts automatically. From KES 2,999/month. Book a free demo.",
 );
+
+const HOW: HowStep[] = [
+  {
+    title: "Ring up a sale in a few taps",
+    body: "Tap items into the cart, hit charge and pick how the customer paid: cash, M-PESA, Airtel Money or card. Add their phone number if you want the sale on their record.",
+    src: "/brand/how/duka-sale.jpg",
+    alt: "Duka POS payment screen with a cart total of KES 2,090 and Cash, M-PESA, Airtel and Card options",
+    width: 1030,
+    height: 792,
+  },
+  {
+    title: "See the day's numbers as they happen",
+    body: "Sales, orders, profit and what customers owe, for today, this week or any range. Best sellers and the payment split sit underneath.",
+    src: "/brand/how/duka-dashboard.jpg",
+    alt: "Duka POS dashboard showing today's sales, orders, profit, money owed, an hourly sales chart and best sellers",
+    width: 1030,
+    height: 792,
+  },
+  {
+    title: "Know who owes you, and remind them",
+    body: "Every unpaid sale lands on the debts list with how long it has been owing. Send a reminder in one tap, or let Duka POS remind them on WhatsApp automatically.",
+    src: "/brand/how/duka-debts.jpg",
+    alt: "Duka POS debts and reminders page listing a customer tab of KES 9,500 with Remind and Record pay buttons",
+    width: 1030,
+    height: 520,
+  },
+];
 
 export default function DukaPosPage() {
   return (
@@ -57,6 +85,15 @@ export default function DukaPosPage() {
           alt="A shop assistant taking payment at the counter with a point of sale screen"
           priority
           className="w-full rounded-[28px] sm:aspect-[21/9]"
+        />
+      </Section>
+
+      <Section tone="white" className="pt-0">
+        <HowItWorks
+          title="See Duka POS at work"
+          intro="Real screens from the live app, taken from a demo bar and restaurant. The sales and customers in them are sample data."
+          host="dukapos.shop"
+          steps={HOW}
         />
       </Section>
 

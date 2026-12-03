@@ -4,6 +4,7 @@ import { AMS_INCLUDED, AMS_LAUNCH_LABEL, AMS_TIERS, amsDemoLink } from "@/lib/si
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
 import { Frame } from "@/components/frame";
 import { PageHero } from "@/components/page-hero";
+import { HowItWorks, type HowStep } from "@/components/how-it-works";
 
 export const metadata: Metadata = pageMeta(
   "/products/ams",
@@ -33,6 +34,41 @@ const STEPS = [
     step: "03",
     title: "Pick a plan and start",
     body: "Choose the plan that fits the size of your agency and we get your team set up on it.",
+  },
+];
+
+const HOW: HowStep[] = [
+  {
+    title: "Open the day on one dashboard",
+    body: "Premium in force, commission collected this month, renewals coming up and overdue commissions, the moment you sign in. Top clients by premium sit underneath.",
+    src: "/brand/how/ams-dashboard.jpg",
+    alt: "AMS dashboard showing commission collected this month, premium in force, active policies and top clients",
+    width: 1268,
+    height: 792,
+  },
+  {
+    title: "Record every policy once",
+    body: "Client, insurer, product line, premium and commission rate go in once. AMS works out the expected commission and the renewal date for you.",
+    src: "/brand/how/ams-policies.jpg",
+    alt: "AMS policies list with policy numbers, clients, insurers, premiums and expected commission",
+    width: 1268,
+    height: 792,
+  },
+  {
+    title: "Work the renewals pipeline",
+    body: "Every expiring policy lands in the pipeline with the client's number and the agent who owns it. Move it from to contact, to quoted, to renewed or lost.",
+    src: "/brand/how/ams-renewals.jpg",
+    alt: "AMS renewals pipeline listing policies expiring in the next weeks, with agent and days left",
+    width: 1268,
+    height: 792,
+  },
+  {
+    title: "Match commission to what insurers paid",
+    body: "Record what each insurer paid and AMS marks the commission received. What's still owed shows up as overdue, sorted by age.",
+    src: "/brand/how/ams-commissions.jpg",
+    alt: "AMS commissions page with total expected, total received, overdue amount and collection rate",
+    width: 1268,
+    height: 792,
   },
 ];
 
@@ -103,6 +139,15 @@ export default function AmsPage() {
             </ul>
           </div>
         </div>
+      </Section>
+
+      <Section tone="white" className="pt-0">
+        <HowItWorks
+          title="See what a day in AMS looks like"
+          intro="Four screens your team will use every week, taken from the live app. The clients, policies and payments in them are sample data."
+          host="amshub.app"
+          steps={HOW}
+        />
       </Section>
 
       <Section tone="white" className="pt-0">
