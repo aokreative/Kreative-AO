@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { DUKA_TIERS, dukaTrialLink } from "@/lib/site";
+import { DUKA_TIERS, dukaDemoLink } from "@/lib/site";
+import { Frame } from "@/components/frame";
 import {
   Badge,
   Button,
@@ -14,7 +15,7 @@ import { PageHero } from "@/components/page-hero";
 export const metadata: Metadata = pageMeta(
   "/products/duka-pos",
   "POS System for Shops in Kenya — Duka POS",
-  "Duka POS is a point of sale system for Kenyan shops: works offline, takes M-PESA and chases debts automatically. From KES 2,999/month with a free trial.",
+  "Duka POS is a point of sale system for Kenyan shops: works offline, takes M-PESA and chases debts automatically. From KES 2,999/month. Book a free demo.",
 );
 
 export default function DukaPosPage() {
@@ -32,14 +33,16 @@ export default function DukaPosPage() {
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={dukaTrialLink()} variant="accent" external>
-            Start free trial
+          <Button href={dukaDemoLink()} variant="accent" external>
+            Book a demo
           </Button>
-          <Button href="/contact?interest=duka-pos" variant="ghost">
-            Talk to us first
+          <Button href="#pricing" variant="ghost">
+            See pricing
           </Button>
         </div>
-        <p className="mt-4 text-[13.5px] text-ink-3">Free trial. Signup happens in the Duka POS app.</p>
+        <p className="mt-4 text-[13.5px] text-ink-3">
+          From KES 2,999 a month. The demo is free, with no commitment.
+        </p>
         <p className="mt-6 text-[15px] text-ink-2">
           Running a shop in Nairobi?{" "}
           <Link href="/pos-system-nairobi" className="font-semibold text-accent-ink underline underline-offset-4">
@@ -48,15 +51,24 @@ export default function DukaPosPage() {
         </p>
       </PageHero>
 
-      <Section tone="white">
-        <div className="max-w-[62ch]">
+      <Section tone="white" className="pt-6">
+        <Frame
+          src="/brand/products-duka.jpg"
+          alt="A shop assistant taking payment at the counter with a point of sale screen"
+          priority
+          className="w-full rounded-[28px] sm:aspect-[21/9]"
+        />
+      </Section>
+
+      <Section tone="white" className="pt-0">
+        <div id="pricing" className="max-w-[62ch] scroll-mt-28">
           <Eyebrow>Pricing</Eyebrow>
           <h2 className="mt-3 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">
             Four tiers, priced in shillings
           </h2>
           <p className="mt-4 text-[17px] text-ink-2">
-            Per month. Start on the tier that matches your shop today — moving
-            up takes a click.
+            Per month. Book a demo and we&apos;ll help you pick the tier that
+            matches your shop today. Moving up later takes a click.
           </p>
         </div>
 
@@ -103,9 +115,9 @@ export default function DukaPosPage() {
               </ul>
 
               <div className="mt-auto pt-4">
-                {t.cta.kind === "trial" ? (
+                {t.cta.kind === "demo" ? (
                   <Button
-                    href={dukaTrialLink(t.name)}
+                    href={dukaDemoLink()}
                     variant={t.featured ? "accent" : "ghost"}
                     external
                     className="w-full"
@@ -139,8 +151,7 @@ export default function DukaPosPage() {
           </h2>
           <p className="text-[16.5px] text-ink-2">
             Tell us how many shops and staff you have and we&apos;ll tell you
-            straight — including if the free trial on Starter is all you need
-            for now.
+            straight, including if Starter is all you need for now.
           </p>
           <Button href="/contact?interest=duka-pos" variant="accent">
             Ask us

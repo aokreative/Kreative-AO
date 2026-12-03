@@ -76,7 +76,7 @@ export type Tier = {
   priceLabel: string;
   blurb: string;
   features: string[];
-  cta: { label: string; kind: "trial" | "sales" };
+  cta: { label: string; kind: "demo" | "sales" };
   featured?: boolean;
 };
 
@@ -95,7 +95,7 @@ export const DUKA_TIERS: Tier[] = [
       "One-tap WhatsApp/SMS debt reminders",
       "Receipts & daily sales",
     ],
-    cta: { label: "Start free trial", kind: "trial" },
+    cta: { label: "Book a demo", kind: "demo" },
   },
   {
     name: "Standard",
@@ -111,7 +111,7 @@ export const DUKA_TIERS: Tier[] = [
       "Full sales & profit reports",
       "M-PESA payments & split tender",
     ],
-    cta: { label: "Start free trial", kind: "trial" },
+    cta: { label: "Book a demo", kind: "demo" },
     featured: true,
   },
   {
@@ -128,7 +128,7 @@ export const DUKA_TIERS: Tier[] = [
       "Loyalty & customer points",
       "Priority support",
     ],
-    cta: { label: "Start free trial", kind: "trial" },
+    cta: { label: "Book a demo", kind: "demo" },
   },
   {
     name: "Enterprise",
@@ -244,6 +244,69 @@ export const AMS_DEMO_EVENT = "discovery-call";
 export function amsDemoLink() {
   return `https://cal.com/${calLink(AMS_DEMO_EVENT)}`;
 }
+
+/* Duka POS demos: same setup as AMS. Swap the slug for a "duka-demo"
+   event once one exists in Cal.com. */
+export const DUKA_DEMO_EVENT = "discovery-call";
+
+export function dukaDemoLink() {
+  return `https://cal.com/${calLink(DUKA_DEMO_EVENT)}`;
+}
+
+/* ---------------------------------------------------------------
+   AMS pricing, from the plan picker in the AMS app (3 Dec 2026).
+   Billed monthly in KES through Paystack (M-Pesa or card).
+--------------------------------------------------------------- */
+export type AmsTier = {
+  name: string;
+  price: number;
+  priceLabel: string;
+  bestFor: string;
+  limits: string[];
+  featured?: boolean;
+};
+
+export const AMS_TIERS: AmsTier[] = [
+  {
+    name: "Starter",
+    price: 3500,
+    priceLabel: "KES 3,500",
+    bestFor: "A solo agent or a small office getting started.",
+    limits: ["Up to 3 team members", "1 owner", "300 active policies"],
+  },
+  {
+    name: "Growth",
+    price: 7000,
+    priceLabel: "KES 7,000",
+    bestFor: "A growing agency with a team of agents.",
+    limits: ["Up to 10 team members", "Up to 2 owners", "Unlimited policies"],
+  },
+  {
+    name: "Enterprise",
+    price: 15000,
+    priceLabel: "KES 15,000",
+    bestFor: "An established agency with several branches or teams.",
+    limits: ["Up to 25 team members", "Up to 3 owners", "Unlimited policies"],
+  },
+  {
+    name: "Enterprise Plus",
+    price: 30000,
+    priceLabel: "KES 30,000",
+    bestFor: "A large agency or broker that needs no limits.",
+    limits: ["Unlimited team members", "Unlimited owners", "Unlimited policies"],
+  },
+];
+
+export const AMS_INCLUDED = [
+  "Clients and policies in one place",
+  "Commission tracking and insurer statement matching",
+  "Receipts by M-Pesa, bank or cheque",
+  "Agent commission rates, earnings and payouts",
+  "Renewal pipeline: contacted, quoted, renewed or lost",
+  "Monthly reports and CSV exports",
+  "Owner, Manager and Agent roles with invites",
+  "6 languages and 4 currencies (KES, TZS, UGX, USD)",
+];
 
 /* ---------------------------------------------------------------
    Services and case studies live in src/content — they are content,

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { AMS_LAUNCH_LABEL, amsDemoLink } from "@/lib/site";
+import { AMS_INCLUDED, AMS_LAUNCH_LABEL, AMS_TIERS, amsDemoLink } from "@/lib/site";
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
+import { Frame } from "@/components/frame";
 import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = pageMeta(
   "/products/ams",
   "Insurance Agency Management System",
-  "Policy administration, renewals, claims and commission tracking for insurance agencies and brokerages. Live now: book a demo.",
+  "Policies, renewals, receipts and commission tracking for insurance agencies and brokerages. From KES 3,500 a month. Book a demo.",
 );
 
 const PROBLEMS = [
@@ -15,15 +16,6 @@ const PROBLEMS = [
   "Renewals missed because nothing chased them",
   "Commission reconciliation done by hand, monthly, badly",
   "No single view of which clients are actually profitable",
-];
-
-const FEATURES = [
-  "Central policy and client register",
-  "Automated renewal reminders to staff and clients",
-  "Commission tracking and reconciliation",
-  "Claims logging and status tracking",
-  "Reporting for principals and underwriters",
-  "Role-based access for agents and admin staff",
 ];
 
 const STEPS = [
@@ -39,8 +31,8 @@ const STEPS = [
   },
   {
     step: "03",
-    title: "Get set up",
-    body: "If it fits, we agree pricing for your agency and get your team set up on it.",
+    title: "Pick a plan and start",
+    body: "Choose the plan that fits the size of your agency and we get your team set up on it.",
   },
 ];
 
@@ -53,8 +45,8 @@ export default function AmsPage() {
         intro={
           <p>
             An Agency Management System for insurance agencies and brokerages:
-            policies, renewals, claims and commissions in one place. Live since{" "}
-            {AMS_LAUNCH_LABEL}.
+            clients, policies, renewals, receipts and commissions in one place.
+            Live since {AMS_LAUNCH_LABEL}.
           </p>
         }
       >
@@ -62,17 +54,25 @@ export default function AmsPage() {
           <Button href={amsDemoLink()} variant="accent" external>
             Book a demo
           </Button>
-          <Button href="/contact?interest=ams" variant="ghost">
-            Ask us a question
+          <Button href="#pricing" variant="ghost">
+            See pricing
           </Button>
         </div>
         <p className="mt-4 text-[13.5px] text-ink-3">
-          Free, no commitment. Pricing depends on the size of your agency, and
-          we&apos;ll go through it on the call.
+          Plans from KES 3,500 a month. The demo is free, with no commitment.
         </p>
       </PageHero>
 
-      <Section tone="white">
+      <Section tone="white" className="pt-6">
+        <Frame
+          src="/brand/products-ams.jpg"
+          alt="An agency manager working through policies and renewals on a laptop"
+          priority
+          className="w-full rounded-[28px] sm:aspect-[21/9]"
+        />
+      </Section>
+
+      <Section tone="white" className="pt-0">
         <div className="grid gap-5 md:grid-cols-2">
           <div className="lg rounded-[28px] p-8">
             <Eyebrow>The problem</Eyebrow>
@@ -91,10 +91,10 @@ export default function AmsPage() {
           <div className="lg rounded-[28px] p-8">
             <Eyebrow>What it does</Eyebrow>
             <h2 className="mt-3 text-[28px] leading-tight">
-              Everything the agency runs on, in one place
+              Included in every plan
             </h2>
             <ul className="mt-6 flex flex-col gap-3">
-              {FEATURES.map((p) => (
+              {AMS_INCLUDED.map((p) => (
                 <li key={p} className="flex gap-3 text-[15.5px] text-ink-2">
                   <Check />
                   <span>{p}</span>
@@ -103,6 +103,50 @@ export default function AmsPage() {
             </ul>
           </div>
         </div>
+      </Section>
+
+      <Section tone="white" className="pt-0">
+        <div id="pricing" className="max-w-[62ch] scroll-mt-28">
+          <Eyebrow>Pricing</Eyebrow>
+          <h2 className="mt-3 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">
+            Four plans, priced in shillings
+          </h2>
+          <p className="mt-4 text-[17px] text-ink-2">
+            Per month. Every plan has every feature; they differ only in how
+            many people and policies they cover.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {AMS_TIERS.map((t) => (
+            <div key={t.name} className="lg flex flex-col gap-4 rounded-[28px] p-6">
+              <h3 className="text-[21px] font-semibold">{t.name}</h3>
+              <p className="tnum font-display text-[27px] leading-none text-ink">
+                {t.priceLabel}
+                <span className="font-body text-[13.5px] font-normal text-ink-3">/mo</span>
+              </p>
+              <p className="text-[14.5px] leading-snug text-ink-2">{t.bestFor}</p>
+              <ul className="flex flex-col gap-2">
+                {t.limits.map((l) => (
+                  <li key={l} className="flex gap-2.5 text-[14px] text-ink-2">
+                    <Check />
+                    <span>{l}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-4">
+                <Button href={amsDemoLink()} variant="ghost" external className="w-full">
+                  Book a demo
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <p className="mt-8 text-[13.5px] text-ink-3">
+          Billed monthly in Kenyan shillings through Paystack (M-Pesa or card).
+          Card payments in other currencies are converted by your bank.
+        </p>
       </Section>
 
       <Section tone="white" className="pt-0">
@@ -121,9 +165,12 @@ export default function AmsPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap gap-3">
           <Button href={amsDemoLink()} variant="accent" external>
             Book a demo
+          </Button>
+          <Button href="/contact?interest=ams" variant="ghost">
+            Ask us a question
           </Button>
         </div>
       </Section>
