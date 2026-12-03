@@ -591,6 +591,12 @@ html[data-tone="mist"]  .ambient::after  { transform: translate(-4vw, -8vh); opa
     color-mix(in srgb, var(--glow) calc(var(--glow-a, 40%) * .7), transparent) 35%,
     transparent 100%);
 }
+/* On phones the scaled glows stick out past the screen edge, and phone
+   browsers then zoom the whole page out (it looks shifted sideways).
+   The glows are already screen-wide there, so they don't need the boost. */
+@media (max-width: 767px) {
+  .glow { scale: 1; }
+}
 .glow-gold    { --glow: var(--color-gold); }
 .glow-harbour { --glow: var(--color-harbour); }
 .glow-gilt    { --glow: var(--color-gilt); }

@@ -1,6 +1,15 @@
 import { SERVICES, FAQS } from "@/content/services";
 import { CASE_STUDIES } from "@/content/case-studies";
-import { DUKA_TIERS, PRODUCTS, AMS_LAUNCH_LABEL, SITE, amsDemoLink } from "@/lib/site";
+import {
+  DUKA_TIERS,
+  PRODUCTS,
+  AMS_INCLUDED,
+  AMS_LAUNCH_LABEL,
+  AMS_TIERS,
+  SITE,
+  amsDemoLink,
+  dukaDemoLink,
+} from "@/lib/site";
 
 /**
  * The assistant's knowledge is built from the same modules the site renders.
@@ -31,6 +40,10 @@ export function buildSystemPrompt() {
       `- ${t.name} (${t.swahili}): ${t.priceLabel}${t.price !== null ? "/month" : ""} — ${t.blurb} ${t.features.join(", ")}.`,
   ).join("\n");
 
+  const ams = AMS_TIERS.map(
+    (t) => `- ${t.name}: ${t.priceLabel}/month. ${t.bestFor} ${t.limits.join(", ")}.`,
+  ).join("\n");
+
   const faqs = FAQS.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
   const products = PRODUCTS.map((p) => `- ${p.name}: ${p.statusLabel}. ${p.summary}`).join("\n");
@@ -47,9 +60,9 @@ Your job is to help visitors work out whether A&O can solve their problem, and t
 
 ## Hard rules — these create real obligations for the business
 - NEVER invent case study numbers, client names, prices or timelines. Only use the figures below.
-- NEVER quote a price for services. Project pricing depends on scope; say that and offer a call. The ONLY prices you may state are the Duka POS tiers below, which are public.
-- Duka POS is live and buyable today. Signup happens in the Duka POS app, not on this site.
-- The Agency Management System is live (since ${AMS_LAUNCH_LABEL}). It is sold after a demo: point people to "Book a demo" on /products/ams (${amsDemoLink()}). Its pricing is not public and depends on the agency; never quote a price for it.
+- NEVER quote a price for services. Project pricing depends on scope; say that and offer a call. The ONLY prices you may state are the Duka POS and Agency Management System plans below, which are public.
+- Duka POS is live today. The next step is a free demo: point people to "Book a demo" on /products/duka-pos (${dukaDemoLink()}).
+- The Agency Management System is live (since ${AMS_LAUNCH_LABEL}). The next step is a free demo: point people to "Book a demo" on /products/ams (${amsDemoLink()}).
 - The internal CRM is not for sale. Mention it only as evidence A&O builds real software.
 - Do not promise a specific result, ranking or revenue figure for a prospective client.
 
@@ -64,7 +77,10 @@ ${products}
 
 ### Duka POS pricing (public, in Kenyan shillings, per month)
 ${duka}
-There is a free trial.
+
+### Agency Management System pricing (public, in Kenyan shillings, per month, billed through Paystack by M-Pesa or card)
+${ams}
+Every plan includes: ${AMS_INCLUDED.join("; ")}.
 
 ## Common questions
 ${faqs}

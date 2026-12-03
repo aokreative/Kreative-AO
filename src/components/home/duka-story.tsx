@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useMotionValue, useSpring, type MotionValue } from "motion/react";
 import { Badge, Button } from "@/components/ui/primitives";
-import { dukaTrialLink } from "@/lib/site";
+import { dukaDemoLink } from "@/lib/site";
 
 /* Product story. As the page scrolls, the app inside the phone scrolls
    with it: one long Duka POS screen moving under a glass nav bar and tab
@@ -121,12 +121,12 @@ export function DukaStory() {
         when the network doesn&apos;t.
       </p>
       <p className="mt-6 text-[15px] text-ink-3">
-        From <span className="font-semibold text-ink">KES 2,999 a month</span>, with a free
-        trial on every self-serve plan.
+        From <span className="font-semibold text-ink">KES 2,999 a month</span>. Book a
+        free demo and see it in a shop like yours.
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <Button href={dukaTrialLink()} variant="accent" external>
-          Start free trial
+        <Button href={dukaDemoLink()} variant="accent" external>
+          Book a demo
         </Button>
         <Button href="/products/duka-pos" variant="ghost">
           See plans

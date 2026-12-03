@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { DUKA_TIERS, SITE, dukaTrialLink } from "@/lib/site";
+import { DUKA_TIERS, SITE, dukaDemoLink } from "@/lib/site";
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbSchema, FaqList, type Faq } from "@/components/faq";
@@ -53,7 +53,7 @@ const SHOPS = [
 const FAQS: Faq[] = [
   {
     q: "How much does a POS system cost in Nairobi?",
-    a: "Duka POS starts at KES 2,999 a month for a single shop, with Standard at KES 5,999 and Advanced at KES 12,999. Every self-serve plan has a free trial. Because it runs on the phone, tablet or computer you already have, you don't have to buy a dedicated POS machine to get started.",
+    a: "Duka POS starts at KES 2,999 a month for a single shop, with Standard at KES 5,999 and Advanced at KES 12,999. You can book a free demo before you decide. Because it runs on the phone, tablet or computer you already have, you don't have to buy a dedicated POS machine to get started.",
   },
   {
     q: "Does Duka POS work without internet?",
@@ -99,14 +99,14 @@ export default function PosNairobiPage() {
         wide
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={dukaTrialLink()} variant="accent" external>
-            Start free trial
+          <Button href={dukaDemoLink()} variant="accent" external>
+            Book a demo
           </Button>
           <Button href={SITE.whatsapp} variant="ghost" external>
             Ask on WhatsApp
           </Button>
         </div>
-        <p className="mt-4 text-[13.5px] text-ink-3">From KES 2,999 a month. Free trial on every self-serve plan.</p>
+        <p className="mt-4 text-[13.5px] text-ink-3">From KES 2,999 a month. The demo is free, with no commitment.</p>
       </PageHero>
 
       <Section tone="white">
@@ -191,8 +191,8 @@ export default function PosNairobiPage() {
           ))}
         </div>
         <div className="mt-12 flex flex-wrap gap-3">
-          <Button href={dukaTrialLink()} variant="accent" external>
-            Start free trial
+          <Button href={dukaDemoLink()} variant="accent" external>
+            Book a demo
           </Button>
           <Button href="/contact?interest=duka-pos" variant="ghost">
             Talk to us first

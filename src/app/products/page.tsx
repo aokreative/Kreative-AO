@@ -1,7 +1,7 @@
 import Link from "next/link";
 ﻿import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { PRODUCTS, amsDemoLink, dukaTrialLink } from "@/lib/site";
+import { PRODUCTS, amsDemoLink, dukaDemoLink } from "@/lib/site";
 import { Badge, Button, Section } from "@/components/ui/primitives";
 import { Frame } from "@/components/frame";
 import { PageHero } from "@/components/page-hero";
@@ -21,7 +21,7 @@ export default function ProductsPage() {
         intro={
           <p>
             Two products in market, both live today: one for shops, one for
-            insurance agencies. Start a trial or book a demo.
+            insurance agencies. Book a demo of either.
           </p>
         }
       />
@@ -55,11 +55,11 @@ export default function ProductsPage() {
                   <div className="mt-auto pt-2 flex flex-wrap gap-3">
                     {p.slug === "duka-pos" ? (
                       <>
-                        <Button href={dukaTrialLink()} variant="accent" external>
-                          Start free trial
+                        <Button href={dukaDemoLink()} variant="accent" external>
+                          Book a demo
                         </Button>
                         <Button href={p.href} variant="ghost">
-                          Pricing & features
+                          See what it does
                         </Button>
                       </>
                     ) : (
