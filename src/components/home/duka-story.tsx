@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useMotionValue, useSpring, type MotionValue } from "motion/react";
 import { Badge, Button } from "@/components/ui/primitives";
-import { dukaDemoLink } from "@/lib/site";
+import { DUKA_DEMO_EVENT } from "@/lib/site";
+import { CalButton } from "@/components/cal-button";
 
 /* Product story. As the page scrolls, the app inside the phone scrolls
    with it: one long Duka POS screen moving under a glass nav bar and tab
@@ -125,9 +126,9 @@ export function DukaStory() {
         free demo and see it in a shop like yours.
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <Button href={dukaDemoLink()} variant="accent" external>
+        <CalButton event={DUKA_DEMO_EVENT} variant="accent">
           Book a demo
-        </Button>
+        </CalButton>
         <Button href="/products/duka-pos" variant="ghost">
           See plans
         </Button>
