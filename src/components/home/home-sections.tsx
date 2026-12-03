@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button, Container } from "@/components/ui/primitives";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { ARTICLES } from "@/content/articles";
-import { AMS_LAUNCH_LABEL, SITE } from "@/lib/site";
+import { SITE, amsDemoLink } from "@/lib/site";
 import { OrbTimeline } from "./orb-timeline";
 
 export function Hero() {
@@ -81,14 +81,18 @@ export function AmsNote() {
           <div>
             <h2 className="text-[24px] text-ink">Agency Management System</h2>
             <p className="mt-2 max-w-[56ch] text-[16px] text-ink-3">
-              Our next product: policies, renewals, claims and commissions in one
-              place for insurance agencies and brokerages. Launching{" "}
-              {AMS_LAUNCH_LABEL}.
+              Now live: policies, renewals, claims and commissions in one place
+              for insurance agencies and brokerages.
             </p>
           </div>
-          <Button href="/products/ams" variant="ghost" className="w-fit">
-            Join the waitlist
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button href={amsDemoLink()} variant="accent" external className="w-fit">
+              Book a demo
+            </Button>
+            <Button href="/products/ams" variant="ghost" className="w-fit">
+              See what it does
+            </Button>
+          </div>
         </div>
       </Container>
     </section>

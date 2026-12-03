@@ -56,8 +56,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "ams",
     name: "Agency Management System",
-    status: "building",
-    statusLabel: "Launching 3 Dec",
+    status: "live",
+    statusLabel: "Live now",
     summary:
       "Policy administration, renewals and commission tracking for insurance agencies and brokerages, in one system instead of five spreadsheets.",
     audience: "Insurance agencies and brokerages",
@@ -233,11 +233,17 @@ export function calLink(slug: string) {
 }
 
 /* ---------------------------------------------------------------
-   Agency Management System launch.
-   Stated publicly, so it is a commitment — not a marketing date.
+   Agency Management System: live since 3 December 2026.
+   Demos are booked on Cal.com. There is no AMS-specific event type
+   yet, so this points at the discovery call; create an "ams-demo"
+   event in Cal.com and change the slug here to switch every button.
 --------------------------------------------------------------- */
-export const AMS_LAUNCH = "2026-12-03T09:00:00+03:00";
 export const AMS_LAUNCH_LABEL = "3 December 2026";
+export const AMS_DEMO_EVENT = "discovery-call";
+
+export function amsDemoLink() {
+  return `https://cal.com/${calLink(AMS_DEMO_EVENT)}`;
+}
 
 /* ---------------------------------------------------------------
    Services and case studies live in src/content — they are content,

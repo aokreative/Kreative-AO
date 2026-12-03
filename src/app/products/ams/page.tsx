@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { AMS_LAUNCH, AMS_LAUNCH_LABEL } from "@/lib/site";
-import { Countdown } from "@/components/countdown";
+import { AMS_LAUNCH_LABEL, amsDemoLink } from "@/lib/site";
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
 import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = pageMeta(
   "/products/ams",
   "Insurance Agency Management System",
-  "Policy administration, renewals and commission tracking for insurance agencies and brokerages. Launching 3 December 2026 — join the waitlist for early access.",
+  "Policy administration, renewals, claims and commission tracking for insurance agencies and brokerages. Live now: book a demo.",
 );
 
 const PROBLEMS = [
@@ -18,7 +17,7 @@ const PROBLEMS = [
   "No single view of which clients are actually profitable",
 ];
 
-const PLANNED = [
+const FEATURES = [
   "Central policy and client register",
   "Automated renewal reminders to staff and clients",
   "Commission tracking and reconciliation",
@@ -27,38 +26,49 @@ const PLANNED = [
   "Role-based access for agents and admin staff",
 ];
 
+const STEPS = [
+  {
+    step: "01",
+    title: "Book a demo",
+    body: "Pick a time that suits you. It's a video call, and you can bring whoever runs policies and renewals.",
+  },
+  {
+    step: "02",
+    title: "See it with your workflow",
+    body: "We walk through the system using the way your agency actually works, and answer the awkward questions.",
+  },
+  {
+    step: "03",
+    title: "Get set up",
+    body: "If it fits, we agree pricing for your agency and get your team set up on it.",
+  },
+];
+
 export default function AmsPage() {
   return (
     <>
       <PageHero
-        eyebrow={<Badge tone="building">In development</Badge>}
+        eyebrow={<Badge tone="live">Live now</Badge>}
         title="One system for the agency, instead of five spreadsheets"
         intro={
           <p>
             An Agency Management System for insurance agencies and brokerages:
-            policies, renewals, claims and commissions in one place. It is being
-            built now, and we are taking early access sign-ups from agencies who
-            want to shape it.
+            policies, renewals, claims and commissions in one place. Live since{" "}
+            {AMS_LAUNCH_LABEL}.
           </p>
         }
       >
-        <div className="mt-10 flex flex-col gap-4">
-          <p className="label text-ink-3">
-            Launching{" "}
-            <time dateTime="2026-12-03" className="text-ink">
-              {AMS_LAUNCH_LABEL}
-            </time>
-          </p>
-          <Countdown target={AMS_LAUNCH} label={AMS_LAUNCH_LABEL} />
-        </div>
-        <div className="mt-8">
-          <Button href="/contact?interest=ams" variant="accent">
-            Join the waitlist
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href={amsDemoLink()} variant="accent" external>
+            Book a demo
+          </Button>
+          <Button href="/contact?interest=ams" variant="ghost">
+            Ask us a question
           </Button>
         </div>
         <p className="mt-4 text-[13.5px] text-ink-3">
-          Not available to buy yet. No card, no commitment. Waitlist members get
-          access first on {AMS_LAUNCH_LABEL}.
+          Free, no commitment. Pricing depends on the size of your agency, and
+          we&apos;ll go through it on the call.
         </p>
       </PageHero>
 
@@ -79,24 +89,42 @@ export default function AmsPage() {
             </ul>
           </div>
           <div className="lg rounded-[28px] p-8">
-            <Eyebrow>Planned for v1</Eyebrow>
+            <Eyebrow>What it does</Eyebrow>
             <h2 className="mt-3 text-[28px] leading-tight">
-              What the first release covers
+              Everything the agency runs on, in one place
             </h2>
             <ul className="mt-6 flex flex-col gap-3">
-              {PLANNED.map((p) => (
+              {FEATURES.map((p) => (
                 <li key={p} className="flex gap-3 text-[15.5px] text-ink-2">
                   <Check />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[14px] text-ink-3">
-              Scope is still moving. Agencies on the waitlist get asked what
-              matters most before it&apos;s locked — which is the point of
-              joining early rather than on launch day.
-            </p>
           </div>
+        </div>
+      </Section>
+
+      <Section tone="white" className="pt-0">
+        <div className="max-w-[62ch]">
+          <Eyebrow>Getting started</Eyebrow>
+          <h2 className="mt-3 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">
+            From first call to running on it
+          </h2>
+        </div>
+        <ol className="mt-10 grid gap-5 md:grid-cols-3">
+          {STEPS.map((s) => (
+            <li key={s.step} className="lg flex flex-col gap-3 rounded-[28px] p-7">
+              <span className="label tnum text-ink-3">{s.step}</span>
+              <h3 className="text-[21px] font-semibold">{s.title}</h3>
+              <p className="text-[15px] leading-relaxed text-ink-2">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-10">
+          <Button href={amsDemoLink()} variant="accent" external>
+            Book a demo
+          </Button>
         </div>
       </Section>
     </>
