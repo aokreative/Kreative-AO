@@ -23,15 +23,17 @@ export function SignalRule({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`signal h-px w-full ${className}`} />;
 }
 
+export type ButtonVariant = "primary" | "accent" | "ghost" | "light";
+
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "accent" | "ghost" | "light";
+  variant?: ButtonVariant;
   external?: boolean;
   className?: string;
 };
 
-const VARIANTS: Record<NonNullable<ButtonProps["variant"]>, string> = {
+const VARIANTS: Record<ButtonVariant, string> = {
   // Navy pill: the default action on white.
   primary: "bg-midnight text-white hover:bg-harbour",
   // Gold pill: the single most important action in a view.
@@ -42,6 +44,11 @@ const VARIANTS: Record<NonNullable<ButtonProps["variant"]>, string> = {
   light: "lg-dark text-white hover:bg-white/15",
 };
 
+/** The pill styles, shared with client buttons such as CalButton. */
+export function buttonClass(variant: ButtonVariant = "primary", className = "") {
+  return `inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-colors duration-200 ${VARIANTS[variant]} ${className}`;
+}
+
 export function Button({
   href,
   children,
@@ -49,7 +56,7 @@ export function Button({
   external = false,
   className = "",
 }: ButtonProps) {
-  const cls = `inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-colors duration-200 ${VARIANTS[variant]} ${className}`;
+  const cls = buttonClass(variant, className);
   if (external) {
     return (
       <a href={href} className={cls} rel="noopener" target="_blank">

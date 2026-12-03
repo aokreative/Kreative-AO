@@ -1,7 +1,8 @@
 import Link from "next/link";
 ﻿import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { PRODUCTS, amsDemoLink, dukaDemoLink } from "@/lib/site";
+import { PRODUCTS, AMS_DEMO_EVENT, DUKA_DEMO_EVENT } from "@/lib/site";
+import { CalButton } from "@/components/cal-button";
 import { Badge, Button, Section } from "@/components/ui/primitives";
 import { Frame } from "@/components/frame";
 import { PageHero } from "@/components/page-hero";
@@ -55,18 +56,18 @@ export default function ProductsPage() {
                   <div className="mt-auto pt-2 flex flex-wrap gap-3">
                     {p.slug === "duka-pos" ? (
                       <>
-                        <Button href={dukaDemoLink()} variant="accent" external>
+                        <CalButton event={DUKA_DEMO_EVENT} variant="accent">
                           Book a demo
-                        </Button>
+                        </CalButton>
                         <Button href={p.href} variant="ghost">
                           See what it does
                         </Button>
                       </>
                     ) : (
                       <>
-                        <Button href={amsDemoLink()} variant="accent" external>
+                        <CalButton event={AMS_DEMO_EVENT} variant="accent">
                           Book a demo
-                        </Button>
+                        </CalButton>
                         <Button href={p.href} variant="ghost">
                           See what it does
                         </Button>

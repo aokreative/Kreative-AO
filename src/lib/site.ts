@@ -234,24 +234,18 @@ export function calLink(slug: string) {
 
 /* ---------------------------------------------------------------
    Agency Management System: live since 3 December 2026.
-   Demos are booked on Cal.com. There is no AMS-specific event type
+   Demos are booked through the Cal.com popup on this site (CalButton). There is no AMS-specific event type
    yet, so this points at the discovery call; create an "ams-demo"
    event in Cal.com and change the slug here to switch every button.
 --------------------------------------------------------------- */
 export const AMS_LAUNCH_LABEL = "3 December 2026";
 export const AMS_DEMO_EVENT = "discovery-call";
 
-export function amsDemoLink() {
-  return `https://cal.com/${calLink(AMS_DEMO_EVENT)}`;
-}
 
 /* Duka POS demos: same setup as AMS. Swap the slug for a "duka-demo"
    event once one exists in Cal.com. */
 export const DUKA_DEMO_EVENT = "discovery-call";
 
-export function dukaDemoLink() {
-  return `https://cal.com/${calLink(DUKA_DEMO_EVENT)}`;
-}
 
 /* ---------------------------------------------------------------
    AMS pricing, from the plan picker in the AMS app (3 Dec 2026).

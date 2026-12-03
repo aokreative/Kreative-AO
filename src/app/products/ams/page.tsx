@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { AMS_INCLUDED, AMS_LAUNCH_LABEL, AMS_TIERS, amsDemoLink } from "@/lib/site";
+import { AMS_INCLUDED, AMS_LAUNCH_LABEL, AMS_TIERS, AMS_DEMO_EVENT } from "@/lib/site";
+import { CalButton } from "@/components/cal-button";
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
 import { Frame } from "@/components/frame";
 import { PageHero } from "@/components/page-hero";
@@ -87,9 +88,9 @@ export default function AmsPage() {
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={amsDemoLink()} variant="accent" external>
+          <CalButton event={AMS_DEMO_EVENT} variant="accent">
             Book a demo
-          </Button>
+          </CalButton>
           <Button href="#pricing" variant="ghost">
             See pricing
           </Button>
@@ -180,9 +181,9 @@ export default function AmsPage() {
                 ))}
               </ul>
               <div className="mt-auto pt-4">
-                <Button href={amsDemoLink()} variant="ghost" external className="w-full">
+                <CalButton event={AMS_DEMO_EVENT} variant="ghost" className="w-full">
                   Book a demo
-                </Button>
+                </CalButton>
               </div>
             </div>
           ))}
@@ -211,9 +212,9 @@ export default function AmsPage() {
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Button href={amsDemoLink()} variant="accent" external>
+          <CalButton event={AMS_DEMO_EVENT} variant="accent">
             Book a demo
-          </Button>
+          </CalButton>
           <Button href="/contact?interest=ams" variant="ghost">
             Ask us a question
           </Button>

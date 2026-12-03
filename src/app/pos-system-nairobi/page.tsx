@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { DUKA_TIERS, SITE, dukaDemoLink } from "@/lib/site";
+import { DUKA_TIERS, SITE, DUKA_DEMO_EVENT } from "@/lib/site";
+import { CalButton } from "@/components/cal-button";
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
 import { PageHero } from "@/components/page-hero";
 import { BreadcrumbSchema, FaqList, type Faq } from "@/components/faq";
@@ -99,9 +100,9 @@ export default function PosNairobiPage() {
         wide
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={dukaDemoLink()} variant="accent" external>
+          <CalButton event={DUKA_DEMO_EVENT} variant="accent">
             Book a demo
-          </Button>
+          </CalButton>
           <Button href={SITE.whatsapp} variant="ghost" external>
             Ask on WhatsApp
           </Button>
@@ -191,9 +192,9 @@ export default function PosNairobiPage() {
           ))}
         </div>
         <div className="mt-12 flex flex-wrap gap-3">
-          <Button href={dukaDemoLink()} variant="accent" external>
+          <CalButton event={DUKA_DEMO_EVENT} variant="accent">
             Book a demo
-          </Button>
+          </CalButton>
           <Button href="/contact?interest=duka-pos" variant="ghost">
             Talk to us first
           </Button>
