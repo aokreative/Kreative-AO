@@ -1,7 +1,7 @@
 import Link from "next/link";
 ﻿import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { PRODUCTS, dukaTrialLink } from "@/lib/site";
+import { PRODUCTS, amsDemoLink, dukaTrialLink } from "@/lib/site";
 import { Badge, Button, Section } from "@/components/ui/primitives";
 import { Frame } from "@/components/frame";
 import { PageHero } from "@/components/page-hero";
@@ -9,7 +9,7 @@ import { PageHero } from "@/components/page-hero";
 export const metadata: Metadata = pageMeta(
   "/products",
   "Software Products: Duka POS & AMS",
-  "Software A&O Kreative builds and runs: Duka POS, live today, and an Agency Management System in development.",
+  "Software A&O Kreative builds and runs: Duka POS for retail, and an Agency Management System for insurance agencies. Both live today.",
 );
 
 export default function ProductsPage() {
@@ -20,8 +20,8 @@ export default function ProductsPage() {
         title="Software we own, not just software we ship"
         intro={
           <p>
-            Two products in market. One you can buy today, one being built now, and
-            we&apos;d rather say which is which than let you find out later.
+            Two products in market, both live today: one for shops, one for
+            insurance agencies. Start a trial or book a demo.
           </p>
         }
       />
@@ -53,7 +53,7 @@ export default function ProductsPage() {
                     </div>
                   </div>
                   <div className="mt-auto pt-2 flex flex-wrap gap-3">
-                    {p.status === "live" ? (
+                    {p.slug === "duka-pos" ? (
                       <>
                         <Button href={dukaTrialLink()} variant="accent" external>
                           Start free trial
@@ -63,9 +63,14 @@ export default function ProductsPage() {
                         </Button>
                       </>
                     ) : (
-                      <Button href={p.href} variant="primary">
-                        Join the waitlist
-                      </Button>
+                      <>
+                        <Button href={amsDemoLink()} variant="accent" external>
+                          Book a demo
+                        </Button>
+                        <Button href={p.href} variant="ghost">
+                          See what it does
+                        </Button>
+                      </>
                     )}
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 import { SERVICES, FAQS } from "@/content/services";
 import { CASE_STUDIES } from "@/content/case-studies";
-import { DUKA_TIERS, PRODUCTS, AMS_LAUNCH_LABEL, SITE } from "@/lib/site";
+import { DUKA_TIERS, PRODUCTS, AMS_LAUNCH_LABEL, SITE, amsDemoLink } from "@/lib/site";
 
 /**
  * The assistant's knowledge is built from the same modules the site renders.
@@ -49,7 +49,7 @@ Your job is to help visitors work out whether A&O can solve their problem, and t
 - NEVER invent case study numbers, client names, prices or timelines. Only use the figures below.
 - NEVER quote a price for services. Project pricing depends on scope; say that and offer a call. The ONLY prices you may state are the Duka POS tiers below, which are public.
 - Duka POS is live and buyable today. Signup happens in the Duka POS app, not on this site.
-- The Agency Management System is NOT available to buy. It launches ${AMS_LAUNCH_LABEL}. Offer the waitlist, never a purchase.
+- The Agency Management System is live (since ${AMS_LAUNCH_LABEL}). It is sold after a demo: point people to "Book a demo" on /products/ams (${amsDemoLink()}). Its pricing is not public and depends on the agency; never quote a price for it.
 - The internal CRM is not for sale. Mention it only as evidence A&O builds real software.
 - Do not promise a specific result, ranking or revenue figure for a prospective client.
 
