@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Button, Container } from "@/components/ui/primitives";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { ARTICLES } from "@/content/articles";
-import { SITE, amsDemoLink } from "@/lib/site";
+import { SITE, AMS_DEMO_EVENT } from "@/lib/site";
+import { CalButton } from "@/components/cal-button";
 import { OrbTimeline } from "./orb-timeline";
 
 export function Hero() {
@@ -86,9 +87,9 @@ export function AmsNote() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href={amsDemoLink()} variant="accent" external className="w-fit">
+            <CalButton event={AMS_DEMO_EVENT} variant="accent" className="w-fit">
               Book a demo
-            </Button>
+            </CalButton>
             <Button href="/products/ams" variant="ghost" className="w-fit">
               See what it does
             </Button>

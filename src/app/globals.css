@@ -528,14 +528,17 @@ html[data-tone="mist"]  .ambient::after  { transform: translate(-4vw, -8vh); opa
 
 /* ============ ROUND FOLLOWER CURSOR ============ */
 /* A dot tracks the pointer; a ring trails it and swells over links/buttons.
-   Desktop + fine pointer only (see cursor.tsx), and the native arrow is
-   hidden only once the component mounts the .has-cursor class. */
+   Desktop + fine pointer + wide window only (CURSOR_QUERY in cursor.tsx).
+   The native arrow is hidden only while the component holds the
+   .has-cursor class, and both rules below use the same media query, so the
+   arrow can never be hidden while the round cursor is hidden too. */
 .cursor-dot,
 .cursor-ring {
   position: fixed; top: 0; left: 0;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 9000;
+  /* Above everything, including the Cal.com booking popup. */
+  z-index: 2147483647;
   mix-blend-mode: difference;
   opacity: 0;
   will-change: transform;
@@ -568,7 +571,7 @@ html[data-tone="mist"]  .ambient::after  { transform: translate(-4vw, -8vh); opa
 
 /* Replace the native arrow with the round cursor on desktop, but keep a
    normal text caret inside form fields. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
   html.has-cursor, html.has-cursor * { cursor: none !important; }
   html.has-cursor input,
   html.has-cursor textarea,

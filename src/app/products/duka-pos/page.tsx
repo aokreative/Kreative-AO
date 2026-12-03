@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { DUKA_TIERS, dukaDemoLink } from "@/lib/site";
+import { DUKA_TIERS, DUKA_DEMO_EVENT } from "@/lib/site";
+import { CalButton } from "@/components/cal-button";
 import { Frame } from "@/components/frame";
 import {
   Badge,
@@ -61,9 +62,9 @@ export default function DukaPosPage() {
         }
       >
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={dukaDemoLink()} variant="accent" external>
+          <CalButton event={DUKA_DEMO_EVENT} variant="accent">
             Book a demo
-          </Button>
+          </CalButton>
           <Button href="#pricing" variant="ghost">
             See pricing
           </Button>
@@ -153,14 +154,13 @@ export default function DukaPosPage() {
 
               <div className="mt-auto pt-4">
                 {t.cta.kind === "demo" ? (
-                  <Button
-                    href={dukaDemoLink()}
+                  <CalButton
+                    event={DUKA_DEMO_EVENT}
                     variant={t.featured ? "accent" : "ghost"}
-                    external
                     className="w-full"
                   >
                     {t.cta.label}
-                  </Button>
+                  </CalButton>
                 ) : (
                   <Button
                     href="/contact?interest=duka-pos"
