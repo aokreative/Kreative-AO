@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wordmark } from "./logo";
-import { PRODUCTS, SITE } from "@/lib/site";
+import { DUKA_YOUTUBE, PRODUCTS, SITE } from "@/lib/site";
 import { SERVICES } from "@/content/services";
 
 export function SiteFooter() {
@@ -45,6 +45,7 @@ export function SiteFooter() {
           <FooterLink href={SITE.socials.instagram} external>Instagram</FooterLink>
           <FooterLink href={SITE.socials.tiktok} external>TikTok</FooterLink>
           <FooterLink href={SITE.socials.linkedin} external>LinkedIn</FooterLink>
+          <FooterLink href={DUKA_YOUTUBE.channel} external>YouTube (Duka POS)</FooterLink>
           <FooterLink href={SITE.maps} external>Google Maps</FooterLink>
         </Column>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import { DUKA_TIERS, SITE, DUKA_DEMO_EVENT } from "@/lib/site";
+import { DUKA_TIERS, SITE, DUKA_DEMO_EVENT, DUKA_YOUTUBE } from "@/lib/site";
 import { CalButton } from "@/components/cal-button";
 import { Badge, Button, Check, Eyebrow, Section } from "@/components/ui/primitives";
 import { PageHero } from "@/components/page-hero";
@@ -219,6 +219,7 @@ export default function PosNairobiPage() {
             operatingSystem: "Web, Android, iOS, Windows, macOS",
             url: `${SITE.url}/pos-system-nairobi`,
             publisher: { "@id": `${SITE.url}/#organization` },
+            sameAs: ["https://dukapos.shop", DUKA_YOUTUBE.channel],
             offers: {
               "@type": "AggregateOffer",
               priceCurrency: "KES",

@@ -246,6 +246,19 @@ export const AMS_DEMO_EVENT = "discovery-call";
    event once one exists in Cal.com. */
 export const DUKA_DEMO_EVENT = "discovery-call";
 
+/** Duka POS's own YouTube channel and the setup guide shown on the product page. */
+export const DUKA_YOUTUBE = {
+  channel: "https://www.youtube.com/@DukaPOS-Global",
+  setupVideo: {
+    id: "t0KOJOcK5tA",
+    title: "Duka POS set up guide",
+    description:
+      "A short walkthrough of setting up Duka POS, the point of sale for shops in Kenya, from the Duka POS team.",
+    uploadDate: "2026-12-07T10:03:37Z",
+    duration: "PT1M59S",
+  },
+} as const;
+
 
 /* ---------------------------------------------------------------
    AMS pricing, from the plan picker in the AMS app (3 Dec 2026).

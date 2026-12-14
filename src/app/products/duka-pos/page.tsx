@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { DUKA_TIERS, DUKA_DEMO_EVENT } from "@/lib/site";
+import { DUKA_TIERS, DUKA_DEMO_EVENT, DUKA_YOUTUBE, SITE } from "@/lib/site";
 import { CalButton } from "@/components/cal-button";
 import { Frame } from "@/components/frame";
 import {
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/primitives";
 import { PageHero } from "@/components/page-hero";
 import { HowItWorks, type HowStep } from "@/components/how-it-works";
+import { YouTubeVideo } from "@/components/youtube-video";
 
 export const metadata: Metadata = pageMeta(
   "/products/duka-pos",
@@ -46,6 +47,8 @@ const HOW: HowStep[] = [
     height: 520,
   },
 ];
+
+const V = DUKA_YOUTUBE.setupVideo;
 
 export default function DukaPosPage() {
   return (
@@ -96,6 +99,27 @@ export default function DukaPosPage() {
           host="dukapos.shop"
           steps={HOW}
         />
+      </Section>
+
+      <Section tone="white" className="pt-0">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.35fr]">
+          <div className="max-w-[46ch]">
+            <Eyebrow>Watch</Eyebrow>
+            <h2 className="mt-3 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">
+              Set up Duka POS in two minutes
+            </h2>
+            <p className="mt-4 text-[17px] text-ink-2">
+              A short walkthrough from the Duka POS team. More guides and tips
+              for running your shop are on our YouTube channel.
+            </p>
+            <div className="mt-6">
+              <Button href={DUKA_YOUTUBE.channel} variant="ghost">
+                Duka POS on YouTube
+              </Button>
+            </div>
+          </div>
+          <YouTubeVideo id={V.id} title={V.title} />
+        </div>
       </Section>
 
       <Section tone="white" className="pt-0">
@@ -195,6 +219,42 @@ export default function DukaPosPage() {
           </Button>
         </div>
       </Section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "Duka POS",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web, Android, iOS, Windows, macOS",
+              url: `${SITE.url}/products/duka-pos`,
+              publisher: { "@id": `${SITE.url}/#organization` },
+              sameAs: ["https://dukapos.shop", DUKA_YOUTUBE.channel],
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "KES",
+                lowPrice: 2999,
+                highPrice: 12999,
+                offerCount: 3,
+              },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "VideoObject",
+              name: V.title,
+              description: V.description,
+              thumbnailUrl: [`https://i.ytimg.com/vi/${V.id}/maxresdefault.jpg`],
+              uploadDate: V.uploadDate,
+              duration: V.duration,
+              contentUrl: `https://www.youtube.com/watch?v=${V.id}`,
+              embedUrl: `https://www.youtube.com/embed/${V.id}`,
+              publisher: { "@id": `${SITE.url}/#organization` },
+            },
+          ]),
+        }}
+      />
     </>
   );
 }
