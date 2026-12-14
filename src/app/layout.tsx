@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/seo";
 // Fonts are self-hosted via Fontsource: no request to Google at runtime,
@@ -97,6 +98,8 @@ export default function RootLayout({
             __html: JSON.stringify(ORGANIZATION_SCHEMA).replace(/</g, "\\u003c"),
           }}
         />
+        {/* Vercel Web Analytics: cookie-free page views, sent to /_vercel/insights. */}
+        <Analytics />
       </body>
     </html>
   );
