@@ -10,8 +10,8 @@
 
 ## Products
 
-- [Duka POS](https://www.aokreative.com/products/duka-pos): Point of sale for shops in Kenya. Runs in the browser on a phone, tablet or computer, keeps selling offline and syncs when the network returns, takes cash and M-PESA, and sends customers debt reminders on WhatsApp. Plans from KES 2,999 a month (Starter), KES 5,999 (Standard), KES 12,999 (Advanced) and a custom-priced Enterprise plan. App: https://dukapos.shop. Videos: https://www.youtube.com/@DukaPOS-Global
-- [Agency Management System](https://www.aokreative.com/products/ams): Software for insurance agencies and brokerages: clients and policies in one place, renewals, commission tracking and insurer statement matching, receipts by M-Pesa, bank or cheque. Plans from KES 3,500 a month.
+- [Duka POS](https://www.aokreative.com/products/duka-pos): Point of sale for shops in Kenya. Runs in the browser on a phone, tablet or computer, keeps selling offline and syncs when the network returns, takes cash and M-PESA, and sends customers debt reminders on WhatsApp. Plans from KES 2,999 a month (Starter), KES 5,999 (Standard), KES 12,999 (Advanced) and a custom-priced Enterprise plan. App: https://www.dukapos.shop. Videos: https://www.youtube.com/@DukaPOS-Global
+- [Agency Management System](https://www.aokreative.com/products/ams): Software for insurance agencies and brokerages: clients and policies in one place, renewals, commission tracking and insurer statement matching, receipts by M-Pesa, bank or cheque. Plans from KES 3,500 a month (Starter), KES 7,000 (Growth), KES 15,000 (Enterprise) and KES 30,000 (Enterprise Plus). App: https://www.amshub.app.
 - [POS system in Nairobi](https://www.aokreative.com/pos-system-nairobi): Duka POS for Nairobi shops.
 
 ## Services
@@ -31,7 +31,9 @@ Website, branding and marketing work is priced as a fixed written quote after a 
 
 - [Blog](https://www.aokreative.com/blog): practical guides for Kenyan business owners on POS, stock, debts, websites and marketing.
 - [How much does a website cost in Kenya?](https://www.aokreative.com/blog/website-cost-kenya)
-- [Best POS system for shops in Kenya](https://www.aokreative.com/blog/best-pos-system-for-shops-in-kenya)
+- [How to choose the best POS system for your shop in Kenya](https://www.aokreative.com/blog/best-pos-system-for-shops-in-kenya)
+- [Insurance agencies: tracking renewals and commissions without spreadsheets](https://www.aokreative.com/blog/insurance-agency-renewals-commissions)
+- [Running Facebook and Instagram ads in Kenya on a small budget](https://www.aokreative.com/blog/facebook-instagram-ads-kenya-small-budget)
 
 ## Contact
 
