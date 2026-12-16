@@ -51,6 +51,13 @@ export default async function CaseStudyPage({
             </div>
           ))}
         </dl>
+        {c.url && (
+          <div className="mt-8">
+            <Button href={c.url} variant="ghost" external>
+              Visit {c.url.replace(/^https?:\/\/(www\.)?/, "")} ↗
+            </Button>
+          </div>
+        )}
       </PageHero>
 
       <Section tone="white">

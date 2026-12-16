@@ -16,9 +16,29 @@ export type CaseStudy = {
   problem: string;
   work: string;
   metrics: Metric[];
+  /** Live site, when the work is a public website. */
+  url?: string;
 };
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "ipulse24",
+    client: "iPulse24",
+    headline: "A mobile-first newsroom for Kenya and the world",
+    category: "Website Design & Development",
+    tags: "News · Web · Advertising",
+    year: "2026",
+    problem:
+      "Destiny Advertising Limited, the Kenyan media company behind iPulse24, was launching a new digital news brand and needed more than a blog: a fast newsroom built for phones, able to put breaking stories up in minutes, cover Kenya and the world side by side, and earn from advertising from the first day.",
+    work:
+      "Designed and built iPulse24.com end to end: Kenya and Global editions, eleven news sections, a live breaking-news ticker, video and audio briefings, an election countdown and weather, the publishing system the editorial team works in, and advertising placements brands can book directly on the site.",
+    metrics: [
+      { value: "2s", label: "Page load time" },
+      { value: "2", label: "Editions: Kenya and Global" },
+      { value: "11", label: "News sections at launch" },
+    ],
+    url: "https://www.ipulse24.com",
+  },
   {
     slug: "adofresh-kenya",
     client: "AdoFresh Kenya",
