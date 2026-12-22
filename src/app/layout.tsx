@@ -39,7 +39,13 @@ const ORGANIZATION_SCHEMA = {
     { "@type": "Country", name: "United Arab Emirates" },
   ],
   hasMap: SITE.maps,
-  sameAs: [SITE.socials.instagram, SITE.socials.tiktok, SITE.socials.linkedin, SITE.maps],
+  sameAs: [
+    SITE.socials.instagram,
+    SITE.socials.tiktok,
+    SITE.socials.linkedin,
+    SITE.maps,
+    "https://www.goodfirms.co/company/a-o-kreative",
+  ],
 };
 
 export const metadata: Metadata = {
