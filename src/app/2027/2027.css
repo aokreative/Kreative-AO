@@ -49,13 +49,57 @@ body:has(.ny27) [data-floating] { display: none; }
 }
 .ny27-party h1 { font-size: clamp(34px, 5vw, 62px); font-stretch: 118%; outline: none; }
 .ny27-party p { margin-top: 12px; max-width: 40ch; font-size: 17px; line-height: 1.5; color: #E3E8F0; }
-.ny27-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; pointer-events: auto; }
+.ny27-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 2.6vw, 12px); margin-top: 18px; pointer-events: auto; }
 .ny27-actions > * { min-height: 48px; padding: 0 clamp(16px, 4.6vw, 24px); border-radius: 999px; font-size: clamp(15px, 4vw, 16px); font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; cursor: pointer; }
-.ny27-share { background: #E9C36A; color: #13233A; }
-.ny27-share:hover { background: #F3D58B; }
-.ny27-home { color: #fff; background: rgb(11 21 36 / .55); border: 1px solid rgb(255 255 255 / .38); }
-.ny27-home:hover { border-color: #fff; }
-.ny27-party .ny27-hint { font-size: 15px; color: #C3CDDC; margin-top: 16px; }
+.ny27-home { background: #E9C36A; color: #13233A; }
+.ny27-home:hover { background: #F3D58B; }
+.ny27-share { color: #fff; background: rgb(11 21 36 / .55); border: 1px solid rgb(255 255 255 / .38); }
+.ny27-share:hover { border-color: #fff; }
+.ny27-party .ny27-tap { margin-top: 16px; font-weight: 600; color: #F0CF86; }
+
+/* The tapping finger. Its fingertip sits at the element's own point. */
+.ny27-cue {
+  --box: min(78vw, 1040px);
+  position: absolute; z-index: 1; width: 0; height: 0; pointer-events: none;
+  animation: ny27-hop 5.2s 1.2s steps(1, end) infinite backwards;
+}
+.ny27-cue svg {
+  position: absolute; left: -20px; top: -3px; width: 46px; height: 46px;
+  color: #13233A; fill: #fff; filter: drop-shadow(0 3px 8px rgb(0 0 0 / .5));
+  transform-origin: 40% 100%; animation: ny27-tap 2.6s 1.2s ease-in-out infinite backwards;
+}
+.ny27-cue::before {
+  content: ""; position: absolute; left: -36px; top: -36px; width: 72px; height: 72px;
+  border: 3px solid #FAECC8; border-radius: 50%;
+  animation: ny27-ripple 2.6s 1.2s ease-out infinite backwards;
+}
+@keyframes ny27-hop {
+  0%, 100% { left: calc(50% + var(--box) * .38); top: 25%; }
+  50% { left: calc(50% - var(--box) * .37); top: 38%; }
+}
+@keyframes ny27-tap {
+  0% { opacity: 0; transform: translate(10px, 26px); }
+  22% { opacity: 1; transform: translate(0, 8px); }
+  32% { transform: translate(0, 0) scale(.9); }
+  44% { transform: translate(0, 6px); }
+  54% { transform: translate(0, 0) scale(.9); }
+  80% { opacity: 1; transform: translate(0, 8px); }
+  100% { opacity: 0; transform: translate(6px, 20px); }
+}
+@keyframes ny27-ripple {
+  0%, 31% { opacity: 0; transform: scale(.15); }
+  34% { opacity: 1; }
+  52% { opacity: 0; transform: scale(1); }
+  53% { opacity: 0; transform: scale(.15); }
+  56% { opacity: 1; }
+  78%, 100% { opacity: 0; transform: scale(1); }
+}
+@media (max-aspect-ratio: 85/100) {
+  @keyframes ny27-hop {
+    0%, 100% { left: 70%; top: 44%; }
+    50% { left: 32%; top: 27%; }
+  }
+}
 @keyframes ny27-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 @media (min-width: 700px) { .ny27-party { top: 59%; } }
@@ -69,8 +113,8 @@ body:has(.ny27) [data-floating] { display: none; }
   .ny27-party p { font-size: 15px; margin-top: 4px; max-width: none; }
   .ny27-actions { margin-top: 10px; }
   .ny27-actions > * { min-height: 44px; }
-  .ny27-party .ny27-hint { display: none; }
+  .ny27-party .ny27-tap { margin-top: 2px; }
 }
 /* With reduced motion there are no fireworks to tap for. */
-@media (prefers-reduced-motion: reduce) { .ny27-tap { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ny27-tap, .ny27-cue { display: none; } }
 @media (max-width: 699px) and (max-height: 640px) { .ny27-party { top: 58.5%; } }

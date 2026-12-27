@@ -21,6 +21,7 @@ export function Surprise({ mark }: { mark: string }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   const [stage, setStage] = useState<Stage>("print");
+  const [tapped, setTapped] = useState(false);
   const [slipped, setSlipped] = useState(false);
   const [shared, setShared] = useState<"" | "copied" | "failed">("");
 
@@ -123,7 +124,10 @@ export function Surprise({ mark }: { mark: string }) {
       className="ny27"
       data-stage={stage}
       onPointerDown={(e) => {
-        if (stage === "party" && !(e.target as Element).closest("a,button")) sky.current?.firework(e.clientX, e.clientY);
+        if (stage !== "party" || (e.target as Element).closest("a,button")) return;
+        setTapped(true);
+        sky.current?.move(e.clientX, e.clientY);
+        sky.current?.firework(e.clientX, e.clientY);
       }}
       onPointerMove={(e) => sky.current?.move(e.clientX, e.clientY)}
       onPointerUp={(e) => e.pointerType !== "mouse" && sky.current?.move(-999, -999)}
@@ -185,22 +189,28 @@ export function Surprise({ mark }: { mark: string }) {
             Whatever you&rsquo;re building in 2027, we&rsquo;re cheering for you.
             From all of us at A&amp;O Kreative.
           </p>
+          <p className="ny27-tap">Tap the numbers for more fireworks</p>
           <div className="ny27-actions">
-            <button type="button" onClick={share} className="ny27-share">
-              Send to a friend
-            </button>
             <Link href="/" className="ny27-home">
-              See what we do
+              Go to our website
             </Link>
+            <button type="button" onClick={share} className="ny27-share">
+              {shared === "copied" ? "Link copied" : shared === "failed" ? "aokreative.com/2027" : "Send to a friend"}
+            </button>
           </div>
-          <p className="ny27-hint" role="status">
-            {shared === "copied"
-              ? "Link copied. Paste it to anyone."
-              : shared === "failed"
-                ? "Copy this link: aokreative.com/2027"
-                : <span className="ny27-tap">Tap the sky for more fireworks</span>}
-          </p>
+          <span className="sr-only" role="status">
+            {shared === "copied" ? "Link copied. Paste it to anyone." : ""}
+          </span>
         </div>
+      )}
+
+      {/* Shows how: a finger tapping the numbers until the visitor does. */}
+      {stage === "party" && !tapped && (
+        <span className="ny27-cue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
+            <path d="M9 3.5a1.75 1.75 0 0 1 3.5 0V10l5 .9a2.6 2.6 0 0 1 2.1 3l-.7 4a4.2 4.2 0 0 1-4.1 3.5h-3.2a4.2 4.2 0 0 1-3.3-1.6l-3.9-4.9a1.6 1.6 0 0 1 2.4-2.1L9 14.9Z" />
+          </svg>
+        </span>
       )}
     </section>
   );

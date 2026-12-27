@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 
-const FROM = Date.parse("2026-12-31T00:00:00+03:00");
+const FROM = Date.parse("2026-12-30T00:00:00+03:00");
 const UNTIL = Date.parse("2027-01-11T00:00:00+03:00");
 
 function mark() {
@@ -19,7 +19,7 @@ function showing() {
   return now >= FROM && now < UNTIL;
 }
 
-/** The way in to /2027. On the home page from 31 December to 10 January
+/** The way in to /2027. On the home page from 30 December to 10 January
     (Nairobi time) only; preview builds always show it. */
 export function NewYearNote() {
   if (!showing()) return null;
