@@ -121,7 +121,8 @@ export function Assistant() {
   }
 
   return (
-    <motion.div 
+    <motion.div
+      data-floating
       className={`fixed bottom-4 right-4 z-[100] flex flex-col items-end transition-opacity duration-300 sm:bottom-6 sm:right-6 sm:opacity-100 ${revealed || open ? "opacity-100" : "pointer-events-none opacity-0 sm:pointer-events-auto"}`}
       drag
       dragMomentum={false}

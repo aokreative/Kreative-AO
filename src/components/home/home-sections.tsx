@@ -4,6 +4,7 @@ import { CASE_STUDIES } from "@/content/case-studies";
 import { ARTICLES } from "@/content/articles";
 import { SITE, AMS_DEMO_EVENT } from "@/lib/site";
 import { CalButton } from "@/components/cal-button";
+import { NewYearNote } from "./new-year-note";
 import { OrbTimeline } from "./orb-timeline";
 
 export function Hero() {
@@ -19,6 +20,7 @@ export function Hero() {
           Branding, digital marketing, websites, AI automation and POS
           systems, planned by one team.
         </p>
+        <NewYearNote />
         <div className="mt-2 w-full">
           <OrbTimeline />
         </div>

@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+// Rebuilt hourly so the New Year note appears and leaves on its own dates.
+export const revalidate = 3600;
+
 export default function Home() {
   return (
     <>
