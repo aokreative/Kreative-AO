@@ -70,8 +70,10 @@ export class NewYearSky {
     const loop = (now: number) => {
       const dt = Math.min(0.04, (now - this.last) / 1000);
       this.last = now;
-      this.step(dt);
-      this.draw();
+      if (this.w) {
+        this.step(dt);
+        this.draw();
+      }
       this.raf = requestAnimationFrame(loop);
     };
     cancelAnimationFrame(this.raf);
