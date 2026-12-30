@@ -10,6 +10,8 @@ import { Assistant } from "@/components/assistant";
 import { Cursor } from "@/components/cursor";
 import { BackdropTone } from "@/components/backdrop-tone";
 import { SiteFooter } from "@/components/site-footer";
+import { QuietFireworks } from "@/components/new-year/quiet-fireworks";
+import { FORCED, NEW_YEAR_GATE } from "@/components/new-year/season";
 import { CookieConsent } from "@/components/ui/cookie-consent";
 import { SvgFilters } from "@/components/ui/svg-filters";
 import { SITE } from "@/lib/site";
@@ -76,7 +78,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_GATE + ";" + NEW_YEAR_GATE }} />
       </head>
       <body className="flex min-h-screen flex-col bg-bg text-ink">
         <a
@@ -87,6 +89,7 @@ export default function RootLayout({
         </a>
         <Intro />
         <div aria-hidden className="ambient" />
+        <QuietFireworks forced={FORCED} />
         <BackdropTone />
         <SiteHeader />
         <main id="main" className="flex-1">

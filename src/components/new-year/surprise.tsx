@@ -5,11 +5,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/logo";
 import { SITE } from "@/lib/site";
 import { NewYearSky } from "./fireworks";
+import { ENTER, SEEN } from "./season";
 
 const HOLD_MS = 1500;
 type Stage = "print" | "launching" | "party";
 
-export function Surprise({ mark }: { mark: string }) {
+/** On its own page the way on is a link home. Laid over the home page, the
+    site is already underneath, so `onEnter` just lifts it away. */
+export function Surprise({ mark, onEnter }: { mark: string; onEnter?: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const printRef = useRef<HTMLButtonElement>(null);
   const sky = useRef<NewYearSky | null>(null);
@@ -101,6 +104,28 @@ export function Surprise({ mark }: { mark: string }) {
     setSlipped(true);
   }, []);
 
+  const enter = () => {
+    try {
+      sessionStorage.setItem(SEEN, "1");
+    } catch {
+      // Storage blocked: they may see the surprise again, nothing worse.
+    }
+    window.dispatchEvent(new Event(ENTER));
+    onEnter?.();
+  };
+  const wayOn = (className: string, label: React.ReactNode, name?: string) =>
+    onEnter ? (
+      <button type="button" onClick={enter} className={className} aria-label={name}>
+        {label}
+      </button>
+    ) : (
+      <Link href="/" onClick={enter} className={className} aria-label={name}>
+        {label}
+      </Link>
+    );
+  // The home page keeps its own h1.
+  const Title = onEnter ? "h2" : "h1";
+
   const share = async () => {
     const url = `${SITE.url}/2027`;
     if (navigator.share) {
@@ -135,13 +160,12 @@ export function Surprise({ mark }: { mark: string }) {
     >
       <canvas ref={canvasRef} className="ny27-sky" aria-hidden="true" />
 
-      <Link href="/" aria-label="A&O Kreative, home" className="ny27-logo">
-        <Wordmark onDark />
-      </Link>
+      {wayOn("ny27-logo", <Wordmark onDark />, "A&O Kreative, go to our website")}
+      {stage === "print" && wayOn("ny27-skip", "Skip to our website")}
 
       {stage !== "party" && (
         <div className="ny27-open">
-          <h1>Put your thumb on 2027</h1>
+          <Title>Put your thumb on 2027</Title>
           <button
             ref={printRef}
             type="button"
@@ -182,18 +206,16 @@ export function Surprise({ mark }: { mark: string }) {
 
       {stage === "party" && (
         <div className="ny27-party">
-          <h1 ref={titleRef} tabIndex={-1}>
+          <Title ref={titleRef} tabIndex={-1}>
             Happy New Year<span className="sr-only"> 2027</span>
-          </h1>
+          </Title>
           <p>
             Whatever you&rsquo;re building in 2027, we&rsquo;re cheering for you.
             From all of us at A&amp;O Kreative.
           </p>
           <p className="ny27-tap">Tap the numbers for more fireworks</p>
           <div className="ny27-actions">
-            <Link href="/" className="ny27-home">
-              Go to our website
-            </Link>
+            {wayOn("ny27-home", "Go to our website")}
             <button type="button" onClick={share} className="ny27-share">
               {shared === "copied" ? "Link copied" : shared === "failed" ? "aokreative.com/2027" : "Send to a friend"}
             </button>
